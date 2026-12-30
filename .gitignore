@@ -361,3 +361,21 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# SecureDeviceHub development certificates and secrets
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+*.pfx
+*.pem
+*.crt
+*.keystore
+*.jks
+appsettings.Local.json
+*.p12
+*.key
+.env
+secrets.json

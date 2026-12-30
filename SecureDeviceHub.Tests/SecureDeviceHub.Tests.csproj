@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
+    <ProjectReference Include="../SecureDeviceHub.Api/SecureDeviceHub.Api.csproj" />
+    <!-- Link platform-independent MAUI service code so tests need no Android runtime. -->
+    <Compile Include="../SecureDeviceHub.MAUI/Models/*.cs" Link="ClientModels/%(Filename)%(Extension)" />
+    <Compile Include="../SecureDeviceHub.MAUI/Services/AuthTokenHandler.cs" Link="ClientServices/AuthTokenHandler.cs" />
+    <Compile Include="../SecureDeviceHub.MAUI/Services/SessionCoordinator.cs" Link="ClientServices/SessionCoordinator.cs" />
+    <Compile Include="../SecureDeviceHub.MAUI/Services/ITokenStorageService.cs" Link="ClientServices/ITokenStorageService.cs" />
+  </ItemGroup>
+</Project>

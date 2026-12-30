@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage x:Class="SecureDeviceHub.MAUI.Views.RegisterPage"
+ xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:vm="clr-namespace:SecureDeviceHub.MAUI.ViewModels"
+ x:DataType="vm:RegisterViewModel" Title="Register">
+    <ScrollView>
+        <VerticalStackLayout Padding="28,30" Spacing="14">
+            <Label Text="Create account" FontSize="28" FontAttributes="Bold" />
+            <VerticalStackLayout Spacing="8" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}">
+                <Label Text="Full name" FontAttributes="Bold" />
+                <Entry Text="{Binding FullName}" Placeholder="Full name" MaxLength="100" />
+                <Label Text="Email" FontAttributes="Bold" />
+                <Entry Text="{Binding Email}" Keyboard="Email" Placeholder="Email" MaxLength="254" />
+                <Label Text="Password" FontAttributes="Bold" />
+                <Entry Text="{Binding Password}" IsPassword="True" Placeholder="Minimum 12 characters" MaxLength="128" />
+                <Button Text="Register" Command="{Binding RegisterCommand}" Margin="0,12,0,0" />
+            </VerticalStackLayout>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding StatusMessage}" TextColor="{AppThemeBinding Light=#A62424, Dark=#FFAEAE}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

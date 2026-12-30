@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage x:Class="SecureDeviceHub.MAUI.Views.LoginPage"
+ xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:vm="clr-namespace:SecureDeviceHub.MAUI.ViewModels"
+ x:DataType="vm:LoginViewModel" Title="Sign in" Shell.NavBarIsVisible="False">
+    <ScrollView>
+        <VerticalStackLayout Padding="28,40" Spacing="16" VerticalOptions="Center">
+            <Label Text="SecureDeviceHub" FontSize="30" FontAttributes="Bold" />
+            <Label Text="Sign in to access your profile." FontSize="16" />
+            <VerticalStackLayout Spacing="8" Margin="0,18,0,0"
+                IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}">
+                <Label Text="Email" FontAttributes="Bold" />
+                <Entry Text="{Binding Email}" Keyboard="Email" Placeholder="Enter your email" AutomationId="LoginEmail" />
+                <Label Text="Password" FontAttributes="Bold" />
+                <Entry Text="{Binding Password}" IsPassword="True" Placeholder="Enter password" AutomationId="LoginPassword" />
+                <Button Text="Login" Command="{Binding LoginCommand}" AutomationId="LoginButton" Margin="0,12,0,0" />
+                <Button Text="Create new account" Command="{Binding OpenRegisterCommand}" BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#174A72, Dark=#9CCAFF}" />
+            </VerticalStackLayout>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding StatusMessage}" TextColor="{AppThemeBinding Light=#A62424, Dark=#FFAEAE}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
